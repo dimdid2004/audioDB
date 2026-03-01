@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Create a User{% endblock %}
+
+{% block styles %}
+<style>
+    .back-button {
+        position: absolute;
+        top: 80px; 
+        left: 20px; 
+        text-decoration: none;
+        background-color: #333;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    .back-button:hover {
+        background-color: #555;
+    }
+    
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 0;
+    }
+
+    .form-container {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .form-container h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #555;
+        text-align: left;
+    }
+
+    input, textarea, button {
+        width: calc(100% - 20px);
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+
+    button {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+        transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<a href="/me" class="back-button">Вернуться в личный кабинет</a>
+<div class="form-container">
+    <h2>Create a User</h2>
+    <form method="post" action="/users/new">
+        <label for="nickname">Nickname:</label>
+        <input type="text" id="nickname" name="nickname" required>
+        
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        
+        <label for="about">About:</label>
+        <textarea id="about" name="about" required></textarea>
+        
+        <label for="registration_date">Registration Date:</label>
+        <input type="date" id="registration_date" name="registration_date" required>
+        
+        <button type="submit">Submit</button>
+    </form>
+</div>
+{% endblock %}
+
+

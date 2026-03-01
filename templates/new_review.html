@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Write a Review{% endblock %}
+
+{% block styles %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 0;
+    }
+
+    .form-container {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .form-container h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #555;
+        text-align: left;
+    }
+
+    select, input, textarea, button {
+        width: calc(100% - 20px);
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        border-color: #007bff;
+        outline: none;
+    }
+
+    button {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+        transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Write a Review</h2>
+    <form method="post" action="/reviews/new">
+        <label for="song_id">Select Song:</label>
+        <select id="song_id" name="song_id" required>
+            {% for song in songs %}
+            <option value="{{ song.song_id }}">{{ song.title }}</option>
+            {% endfor %}
+        </select>
+        
+        <label for="rating">Rating (1-10):</label>
+        <input type="number" id="rating" name="rating" min="1" max="10" required>
+        
+        <label for="review_text">Review Text:</label>
+        <textarea id="review_text" name="review_text" required></textarea>
+        
+        <button type="submit">Submit</button>
+    </form>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Page Title{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+        .nav {
+            background-color: #333;
+            overflow: hidden;
+            padding: 10px;
+        }
+        .nav a {
+            float: left;
+            display: block;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .nav a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+        .content-container {
+            padding: 20px;
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+    {% block styles %}{% endblock %}
+</head>
+<body>
+
+    <!-- Навигационная панель -->
+    <div class="nav">
+        <a href="/performers/">Performers</a>
+        <a href="/users/">Users</a>
+        <a href="/albums/">Albums</a>
+        <a href="/songs/">Songs</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/playlists/">Playlists</a>
+        <a href="/producers/">Producers</a>
+    </div>
+
+    <!-- Контент страницы -->
+    <div class="content-container">
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>

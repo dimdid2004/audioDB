@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}{{ table.title }}{% endblock %}
+
+{% block styles %}
+<style>
+    .back-button {
+        position: absolute;
+        top: 80px; 
+        left: 20px; 
+        text-decoration: none;
+        background-color: #333;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    .back-button:hover {
+        background-color: #555;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 100px;
+        margin-bottom: 20px;
+    }
+    th, td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+    .delete-button {
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9rem;
+    }
+    .delete-button:hover {
+        background-color: #c0392b;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<a href="/me" class="back-button">Вернуться в личный кабинет</a>
+<div class="content-container">
+    <h2>{{ table.title }}</h2>
+    <table>
+        <thead>
+            <tr>
+                {% for header in table.headers %}
+                <th>{{ header }}</th>
+                {% endfor %}
+                <th>Actions</th> 
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in table.rows %}
+            <tr>
+                {% for cell in row %}
+                <td>{{ cell }}</td>
+                {% endfor %}
+                <td>
+                    <form method="post" action="/{{ table.delete_endpoint }}/delete">
+                        <input type="hidden" name="id" value="{{ row[0] }}"> 
+                        <button type="submit" class="delete-button">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+

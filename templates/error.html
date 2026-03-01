@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Access Denied{% endblock %}
+
+{% block styles %}
+<style>
+    .error-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        flex-direction: column;
+        text-align: center;
+    }
+    .error-container h1 {
+        font-size: 3rem;
+        color: #333;
+        margin-bottom: 1rem;
+    }
+    .error-container p {
+        font-size: 1.2rem;
+        color: #666;
+    }
+    .back-button {
+        margin-top: 20px;
+        text-decoration: none;
+        background-color: #333;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 1rem;
+    }
+    .back-button:hover {
+        background-color: #555;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <h1>{{ "401 - Unauthorized" if status_code == 401 else "403 - Forbidden" }}</h1>
+    <p>{{ error }}</p>
+    <a href="/" class="back-button">Вернуться назад</a>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block styles %}
+<style>
+    .dashboard-container {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        margin-top: 20px;
+    }        
+    .user-info {
+        flex: 0 0 300px;
+        border: 1px solid #ccc;
+        padding: 15px;
+        background-color: #f9f9f9;
+        border-radius: 5px;
+    }
+    .user-info h3 {
+        margin-bottom: 15px;
+    }
+    .user-info p {
+        margin: 5px 0;
+    }
+    .actions {
+        margin-top: 20px;
+    }
+    .actions button {
+        margin: 5px 0;
+        padding: 10px 15px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .actions button:hover {
+        background-color: #0056b3;
+    }
+    .logout-button {
+        margin-top: 20px;
+        padding: 10px 15px;
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .logout-button:hover {
+        background-color: #c0392b;
+    }
+    .tables-container {
+        flex: 1;
+    }
+    .table-wrapper {
+        margin-bottom: 30px;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 10px;
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: left;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+    h2, h3 {
+        margin-top: 0;
+    }
+
+    .about-container {
+        display: flex;
+        align-items: center;
+        gap: 5px; 
+    }
+
+    .edit-icon {
+        display: inline-block;
+        color: #007bff;
+        cursor: pointer;
+        margin-left: 5px;
+    }
+
+    .edit-icon:hover {
+        color: #0056b3;
+    }
+
+    .edit-form {
+        display: none;
+        margin-top: 10px;
+    }
+
+    .edit-form textarea {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .save-button, .cancel-button {
+        padding: 5px 10px;
+        margin-right: 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .save-button {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .save-button:hover {
+        background-color: #0056b3;
+    }
+
+    .cancel-button {
+        background-color: #e74c3c;
+        color: white;
+    }
+
+    .cancel-button:hover {
+        background-color: #c0392b;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Боковая панель с информацией о пользователе -->
+    <div class="user-info">
+        {% if role != "admin_role" %}
+            <h3>User Information</h3>
+            <p><strong>Nickname:</strong> {{ user_info['nickname'] }}</p>
+            {% if user_info['email'] %}
+                <p><strong>Email:</strong> {{ user_info['email'] }}</p>
+            {% endif %}
+            {% if user_info['about'] %}
+                <p>
+                    <strong>About:</strong>
+                    <span class="about-container">
+                        <span id="about-text">{{ user_info['about'] }}</span>
+                        <span class="edit-icon" onclick="toggleEdit()">✏️</span>
+                    </span>
+                </p>
+                {% if role == "user_role" %}
+                <form class="edit-form" id="edit-about-form" method="post" action="/user/about/update">
+                    <textarea name="about" id="about-input" rows="4">{{ user_info['about'] }}</textarea>
+                    <button type="submit" class="save-button">Save</button>
+                    <button type="button" class="cancel-button" onclick="toggleEdit()">Cancel</button>
+                </form>
+                {% else %}
+                <form class="edit-form" id="edit-about-form" method="post" action="/performer/about/update">
+                    <textarea name="about" id="about-input" rows="4">{{ user_info['about'] }}</textarea>
+                    <button type="submit" class="save-button">Save</button>
+                    <button type="button" class="cancel-button" onclick="toggleEdit()">Cancel</button>
+                </form>
+                {% endif %}
+            {% endif %}
+            {% if user_info['registration_date'] %}
+                <p><strong>Registration Date:</strong> {{ user_info['registration_date'] }}</p>
+            {% endif %}
+        {% else %}
+            <h3>Admin-panel</h3>
+        {% endif %}
+        <!-- Секция действий пользователя -->
+        <div class="actions">
+            {% if role == "user_role" %}
+            <button onclick="location.href='/reviews/new'">Write a Review</button>
+            {% elif role == "performer_role" %}
+            <button onclick="location.href='/songs/new'">Add a Song</button>
+            {% elif role == "admin_role" %}
+            <button onclick="location.href='/users/new'">Create User</button>
+            <button onclick="location.href='/performers/new'">Create Performer</button>
+            {% endif %}
+        </div>
+        
+        <!-- Кнопка разлогина -->
+        <button class="logout-button" onclick="location.href='/logout/'">Logout</button>
+    </div>
+
+    <!-- Основная область с таблицами -->
+    <div class="tables-container">
+        {% for table in tables %}
+        <div class="table-wrapper">
+            <h3>{{ table.title }}</h3>
+            <table>
+                <thead>
+                    <tr>
+                        {% for header in table.headers %}
+                        <th>{{ header }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in table.rows %}
+                    <tr>
+                        {% for cell in row %}
+                        <td>{{ cell }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    function toggleEdit() {
+        const aboutText = document.getElementById('about-text');
+        const editForm = document.getElementById('edit-about-form');
+        const aboutContainer = document.querySelector('.about-container');
+
+        if (editForm.style.display === 'none' || editForm.style.display === '') {
+            aboutText.style.display = 'none';
+            editForm.style.display = 'block';
+            aboutContainer.style.display = 'none';
+        } else {
+            aboutText.style.display = 'block';
+            editForm.style.display = 'none';
+            aboutContainer.style.display = 'flex'; 
+        }
+    }
+</script>
+
+{% endblock %}
+
+
+
